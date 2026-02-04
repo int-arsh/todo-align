@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import TodoItem from './TodoItem'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
 function TodoList({ token, onLogout }) {
   const [todos, setTodos] = useState([])
   const [title, setTitle] = useState('')
@@ -15,7 +17,7 @@ function TodoList({ token, onLogout }) {
 
   const fetchTodos = async () => {
     try {
-      const response = await fetch('http://localhost:8000/todos', {
+      const response = await fetch(`${API_URL}/todos`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       if (response.ok) {
@@ -33,7 +35,7 @@ function TodoList({ token, onLogout }) {
 
     setLoading(true)
     try {
-      const response = await fetch('http://localhost:8000/todos', {
+      const response = await fetch(`${API_URL}/todos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -56,7 +58,7 @@ function TodoList({ token, onLogout }) {
 
   const handleUpdate = async (id, updates) => {
     try {
-      const response = await fetch(`http://localhost:8000/todos/${id}`, {
+      const response = await fetch(`${API_URL}/todos/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -75,7 +77,7 @@ function TodoList({ token, onLogout }) {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:8000/todos/${id}`, {
+      const response = await fetch(`${API_URL}/todos/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       })
